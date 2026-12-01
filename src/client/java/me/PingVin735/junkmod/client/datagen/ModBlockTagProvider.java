@@ -4,8 +4,6 @@ import me.PingVin735.junkmod.block.ModBlocks;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.references.BlockItemId;
 import net.minecraft.tags.BlockTags;
 
 

@@ -10,7 +10,7 @@ import net.minecraft.resources.Identifier;
 public class ModAttachment {
     public static final AttachmentType<String> PLAYER_DISORDER = AttachmentRegistry.create(Identifier.fromNamespaceAndPath(JunkMod.MOD_ID, "player_disorder"),
             builder -> builder
-                    .initializer(() -> "junkmod:none")
+                    .initializer(() -> "none")
                     .persistent(Codec.STRING)
                     .syncWith(ByteBufCodecs.STRING_UTF8, AttachmentSyncPredicate.all())
     );

@@ -22,6 +22,8 @@ public class ModCreativeModeTabs {
                     .displayItems((parameters, output) -> {
                         output.accept(ModItems.TEST_ITEM);
                         output.accept(ModBlocks.FUN_BLOCK);
+                        output.accept(ModItems.LEUCOTOME);
+                        output.accept(ModItems.VOID);
                     })
                     .build());
 

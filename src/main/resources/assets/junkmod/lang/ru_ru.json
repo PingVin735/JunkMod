@@ -2,6 +2,9 @@
   "creativemodetab.junkmod.junk": "Всячина",
 
   "item.junkmod.test_item": "Тестовый предмет",
+  "item.junkmod.leucotome": "Лейкотом",
+  "item.junkmod.void": "Пустота",
 
   "block.junkmod.fun_block": "Прикольный блок"
+
 }
