@@ -21,7 +21,16 @@ public class ModItems {
         return Registry.register(BuiltInRegistries.ITEM, itemKey, item);
     }
 
+    public static ResourceKey<Item> getRK(Item item) {
+        return BuiltInRegistries.ITEM.getResourceKey(item).get();
+    }
+
+
+    //Items
+
     public static final Item TEST_ITEM = registerItem("test_item", Item::new, new Item.Properties());
+
+    //
 
 
     public static void initialize() {

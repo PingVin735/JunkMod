@@ -1,5 +1,7 @@
 package me.PingVin735.junkmod.client;
 
+import me.PingVin735.junkmod.client.datagen.ModBlockLootTableProvider;
+import me.PingVin735.junkmod.client.datagen.ModBlockTagProvider;
 import me.PingVin735.junkmod.client.datagen.ModModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
@@ -10,5 +12,7 @@ public class JunkmodDataGenerator implements DataGeneratorEntrypoint {
     public void onInitializeDataGenerator(FabricDataGenerator fabricDataGenerator) {
         FabricDataGenerator.Pack pack = fabricDataGenerator.createPack();
         pack.addProvider(ModModelProvider::new);
+        pack.addProvider(ModBlockTagProvider::new);
+        pack.addProvider(ModBlockLootTableProvider::new);
     }
 }

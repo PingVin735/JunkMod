@@ -30,12 +30,21 @@ public class ModBlocks {
                         .setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(JunkMod.MOD_ID, name)))));
     }
 
+    public static ResourceKey<Block> getRK(Block block) {
+        return BuiltInRegistries.BLOCK.getResourceKey(block).get();
+    }
+
+
+    //Blocks
+
     public static final Block FUN_BLOCK = registerBlock("fun_block", properties ->
             new FunBlock(properties
                     .strength(0.5f)
                     .friction(20f)
                     .requiresCorrectToolForDrops()
                     .sound(SoundType.STONE)));
+
+    //
 
 
     public static void initialize() {
