@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "junkmod",
+  "version": "${version}",
+  "name": "JunkMod",
+  "description": "",
+  "authors": [],
+  "contact": {},
+  "license": "All-Rights-Reserved",
+  "icon": "assets/junkmod/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-datagen": [
+      "me.PingVin735.junkmod.client.JunkmodDataGenerator"
+    ],
+    "client": [
+      "me.PingVin735.junkmod.client.JunkmodClient"
+    ],
+    "main": [
+      "me.PingVin735.junkmod.JunkMod"
+    ]
+  },
+  "mixins": [
+    "junkmod.mixins.json",
+    {
+      "config": "junkmod.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}

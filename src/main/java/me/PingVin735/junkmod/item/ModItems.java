@@ -1,0 +1,30 @@
+package me.PingVin735.junkmod.item;
+
+import me.PingVin735.junkmod.JunkMod;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.Item;
+
+import java.util.function.Function;
+
+public class ModItems {
+    private static Item registerItem(String name, Function<Item.Properties, Item> factory, Item.Properties settings) {
+        ResourceKey<Item> itemKey = ResourceKey.create(
+                Registries.ITEM,
+                Identifier.fromNamespaceAndPath(JunkMod.MOD_ID, name)
+        );
+        Item item = factory.apply(settings.setId(itemKey));
+
+        return Registry.register(BuiltInRegistries.ITEM, itemKey, item);
+    }
+
+    public static final Item TEST_ITEM = registerItem("test_item", Item::new, new Item.Properties());
+
+
+    public static void initialize() {
+        JunkMod.LOGGER.info("Initialize Items for " + JunkMod.MOD_ID);
+    }
+}
