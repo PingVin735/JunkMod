@@ -11,10 +11,10 @@
   "environment": "*",
   "entrypoints": {
     "fabric-datagen": [
-      "me.PingVin735.junkmod.client.JunkmodDataGenerator"
+      "me.PingVin735.junkmod.client.JunkModDataGenerator"
     ],
     "client": [
-      "me.PingVin735.junkmod.client.JunkmodClient"
+      "me.PingVin735.junkmod.client.JunkModClient"
     ],
     "main": [
       "me.PingVin735.junkmod.JunkMod"

@@ -5,7 +5,10 @@
   "item.junkmod.leucotome": "Leucotome",
   "item.junkmod.void": "Void",
 
-  "block.junkmod.fun_block": "Fun Block"
+  "block.junkmod.fun_block": "Fun Block",
 
+  "key.junkmod.disorder_interaction_n1": "Interaction 1",
+
+  "key.category.junkmod.disorders": "Disorders"
 
 }

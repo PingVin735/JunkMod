@@ -5,6 +5,10 @@
   "item.junkmod.leucotome": "Лейкотом",
   "item.junkmod.void": "Пустота",
 
-  "block.junkmod.fun_block": "Прикольный блок"
+  "block.junkmod.fun_block": "Прикольный блок",
+
+  "key.junkmod.disorder_interaction_n1": "Взаимодействие 1",
+
+  "key.category.junkmod.disorders": "Расстройства"
 
 }

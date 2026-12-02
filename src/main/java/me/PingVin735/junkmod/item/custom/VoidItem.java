@@ -34,11 +34,10 @@ public class VoidItem extends Item{
                     0.0, 0.0, 0.0,
                     0.5
             );
+
         }
-        level.playLocalSound(pos, SoundEvents.CONDUIT_DEACTIVATE, SoundSource.BLOCKS, 1, 1, true);
         level.removeBlock(pos, false);
-
-
+        level.playSound(null, pos, SoundEvents.CONDUIT_DEACTIVATE, SoundSource.BLOCKS, 1, 1);
 
         return InteractionResult.SUCCESS;
     }

@@ -6,6 +6,7 @@ import me.PingVin735.junkmod.disorder.DisorderManager;
 import me.PingVin735.junkmod.disorder.DisorderRegistry;
 import me.PingVin735.junkmod.event.ModEvents;
 import me.PingVin735.junkmod.item.ModItems;
+import me.PingVin735.junkmod.network.PacketRegistration;
 import net.fabricmc.api.ModInitializer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -25,7 +26,9 @@ public class JunkMod implements ModInitializer {
 
 
         // test Disorder
+        PacketRegistration.initialize();
         DisorderRegistry.initialize();
         DisorderManager.initialize();
+
     }
 }

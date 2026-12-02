@@ -10,7 +10,7 @@ public class Psychopathy implements IDisorder {
     public String getId() {return "psychopathy";}
 
     @Override
-    public void onTick(Player player) {
-        player.addEffect(new MobEffectInstance(MobEffects.GLOWING, 20, 0));
+    public void onInteractionN1(Player player) {
+        player.addEffect(new MobEffectInstance(MobEffects.LEVITATION, 40, 0, false, false));
     }
 }
