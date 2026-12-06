@@ -12,7 +12,7 @@ public class DisorderManager {
     public static void initialize() {
         ServerTickEvents.END_SERVER_TICK.register((server -> {
             for (ServerPlayer player: server.getPlayerList().getPlayers()){
-                String DisorderId = player.getAttached(ModAttachment.PLAYER_DISORDER);
+                String DisorderId = player.getAttached(ModAttachment.PLAYER_DISORDER_ID);
                 IDisorder disorder = DisorderRegistry.get(DisorderId);
                 if(disorder != null){
                     disorder.onTick(player);
@@ -23,7 +23,7 @@ public class DisorderManager {
         ServerPlayNetworking.registerGlobalReceiver(DisorderInteractionN1PacketC2S.TYPE, ((payload, context) -> {
             context.server().execute(() -> {
                 ServerPlayer player = context.player();
-                String DisorderId = player.getAttached(ModAttachment.PLAYER_DISORDER);
+                String DisorderId = player.getAttached(ModAttachment.PLAYER_DISORDER_ID);
                 IDisorder disorder = DisorderRegistry.get(DisorderId);
                 if(disorder != null){
                     disorder.onInteractionN1(player);
