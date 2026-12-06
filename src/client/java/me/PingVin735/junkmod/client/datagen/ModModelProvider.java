@@ -24,5 +24,6 @@ public class ModModelProvider extends FabricModelProvider {
         itemModelGenerators.generateFlatItem(ModItems.TEST_ITEM, ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.LEUCOTOME, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.VOID, ModelTemplates.FLAT_ITEM);
+
     }
 }

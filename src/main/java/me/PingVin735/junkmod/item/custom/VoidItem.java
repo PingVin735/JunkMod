@@ -5,10 +5,16 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
 
@@ -25,7 +31,7 @@ public class VoidItem extends Item{
         BlockPos pos = context.getClickedPos();
         BlockState state = level.getBlockState(pos);
 
-        //level.levelEvent(2001, pos, Block.getId(state));
+
         if (level instanceof ServerLevel serverLevel){
             serverLevel.sendParticles(
                     ParticleTypes.PORTAL,
@@ -37,8 +43,19 @@ public class VoidItem extends Item{
 
         }
         level.removeBlock(pos, false);
+        if (!level.isClientSide()){
+            level.levelEvent(2001, pos, Block.getId(state));
+        }
         level.playSound(null, pos, SoundEvents.CONDUIT_DEACTIVATE, SoundSource.BLOCKS, 1, 1);
 
         return InteractionResult.SUCCESS;
     }
+
+    @Override
+    public InteractionResult interactLivingEntity(ItemStack itemStack, Player player, LivingEntity target, InteractionHand type) {
+        target.level().playSound(null, target.getOnPos(), SoundEvents.CONDUIT_DEACTIVATE, SoundSource.BLOCKS, 1, 1);
+        target.remove(Entity.RemovalReason.DISCARDED);
+        return InteractionResult.SUCCESS;
+    }
+
 }
