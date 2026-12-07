@@ -7,7 +7,9 @@
 
   "block.junkmod.fun_block": "Прикольный блок",
 
-  "key.junkmod.disorder_interaction_n1": "Взаимодействие 1",
+  "key.junkmod.disorder_action_n1": "Действие 1",
+  "key.junkmod.disorder_action_n2": "Действие 3",
+  "key.junkmod.disorder_action_n3": "Действие 3",
 
   "key.category.junkmod.disorders": "Расстройства"
 

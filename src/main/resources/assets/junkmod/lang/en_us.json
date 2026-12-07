@@ -7,7 +7,9 @@
 
   "block.junkmod.fun_block": "Fun Block",
 
-  "key.junkmod.disorder_interaction_n1": "Interaction 1",
+  "key.junkmod.disorder_action_n1": "Action 1",
+  "key.junkmod.disorder_action_n2": "Action 2",
+  "key.junkmod.disorder_action_n3": "Action 3",
 
   "key.category.junkmod.disorders": "Disorders"
 

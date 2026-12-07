@@ -40,7 +40,7 @@ public class PlayerDisorderData {
     public void setCharging(boolean charging) { this.isCharging = charging; }
 
     public int getChargeLevel() { return chargeLevel; }
-    public void setChargeLevel(int chargeLevel) { this.chargeLevel = Math.clamp(chargeLevel, 0, 100); }
+    public void setChargeLevel(int chargeLevel) { this.chargeLevel = Math.max(0, chargeLevel); }
 
     public int getChargingButton() { return chargingButton; }
     public void setChargingButton(int chargingButton) { this.chargingButton = chargingButton; }
