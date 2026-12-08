@@ -1,8 +1,10 @@
-package me.PingVin735.junkmod.disorder;
+package me.PingVin735.junkmod.disorder.disorders;
 
 
+import me.PingVin735.junkmod.disorder.IDisorder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
 
 public class Psychopathy implements IDisorder {
     @Override
@@ -43,6 +45,9 @@ public class Psychopathy implements IDisorder {
     @Override
     public void onChargingN3(Player player, int chargeLevel) {
         player.sendSystemMessage(Component.literal("" + chargeLevel));
-        player.setDeltaMovement(player.getDeltaMovement().multiply(0.2, 1, 0.2));
+        Level level = player.level();
+        if (!level.isClientSide()){
+            player.setDeltaMovement(player.getDeltaMovement().multiply(0.2, 1, 0.2));
+        }
     }
 }

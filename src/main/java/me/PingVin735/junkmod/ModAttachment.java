@@ -15,23 +15,25 @@ public class ModAttachment {
 
     public static final Codec<PlayerDisorderData> DISORDER_DATA_CODEC = RecordCodecBuilder.create(instance ->
     instance.group(
-            Codec.STRING.fieldOf("disorderId").forGetter(PlayerDisorderData::getCurrentDisorderId),
+            //Codec.STRING.fieldOf("disorderId").forGetter(PlayerDisorderData::getCurrentDisorderId),
             Codec.INT.fieldOf("cd1").forGetter(PlayerDisorderData::getCooldownN1),
             Codec.INT.fieldOf("cd2").forGetter(PlayerDisorderData::getCooldownN2),
             Codec.INT.fieldOf("cd3").forGetter(PlayerDisorderData::getCooldownN3),
             Codec.BOOL.fieldOf("isCharging").forGetter(PlayerDisorderData::isCharging),
             Codec.INT.fieldOf("chargeLevel").forGetter(PlayerDisorderData::getChargeLevel),
+            Codec.INT.fieldOf("maxCharge").forGetter(PlayerDisorderData::getMaxCharge),
             Codec.INT.fieldOf("chargingButton").forGetter(PlayerDisorderData::getChargingButton)
         ).apply(instance, PlayerDisorderData::new)
     );
 
     public static final StreamCodec<RegistryFriendlyByteBuf, PlayerDisorderData> DISORDER_DATA_STREAM_CODEC = StreamCodec.composite(
-            ByteBufCodecs.STRING_UTF8, PlayerDisorderData::getCurrentDisorderId,
+            //ByteBufCodecs.STRING_UTF8, PlayerDisorderData::getCurrentDisorderId,
             ByteBufCodecs.INT, PlayerDisorderData::getCooldownN1,
             ByteBufCodecs.INT, PlayerDisorderData::getCooldownN2,
             ByteBufCodecs.INT, PlayerDisorderData::getCooldownN3,
             ByteBufCodecs.BOOL, PlayerDisorderData::isCharging,
             ByteBufCodecs.INT, PlayerDisorderData::getChargeLevel,
+            ByteBufCodecs.INT, PlayerDisorderData::getMaxCharge,
             ByteBufCodecs.INT, PlayerDisorderData::getChargingButton,
             PlayerDisorderData::new
     );

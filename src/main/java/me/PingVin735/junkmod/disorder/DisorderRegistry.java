@@ -1,7 +1,10 @@
 package me.PingVin735.junkmod.disorder;
 
-import java.util.HashMap;
-import java.util.Map;
+import me.PingVin735.junkmod.disorder.disorders.Psychopathy;
+import me.PingVin735.junkmod.disorder.disorders.Pyromania;
+
+import java.util.*;
+
 
 public class DisorderRegistry {
     private static final Map<String, IDisorder> DISORDERS = new HashMap<>();
@@ -10,11 +13,17 @@ public class DisorderRegistry {
         DISORDERS.put(disorder.getId(), disorder);
     }
 
-    public static IDisorder get(String id) {
+    public static IDisorder getID(String id) {
         return  DISORDERS.get(id);
     }
 
     public static void initialize() {
+        register(new Pyromania());
         register(new Psychopathy());
+    }
+
+    public static String getRandomID() {
+        List<String> keys = new ArrayList<>(DISORDERS.keySet());
+        return keys.get(new Random().nextInt(keys.size()));
     }
 }

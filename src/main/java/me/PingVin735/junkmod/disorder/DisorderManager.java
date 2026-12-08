@@ -17,11 +17,10 @@ public class DisorderManager {
             for (ServerPlayer player: server.getPlayerList().getPlayers()){
                 PlayerDisorderData data = player.getAttachedOrCreate(ModAttachment.PLAYER_DISORDER_DATA);
 
-
                 data.tick();
 
                 String DisorderId = player.getAttachedOrCreate(ModAttachment.PLAYER_DISORDER_ID);
-                IDisorder disorder = DisorderRegistry.get(DisorderId);
+                IDisorder disorder = DisorderRegistry.getID(DisorderId);
                 if(disorder != null){
                     disorder.onTick(player);
 
@@ -63,15 +62,31 @@ public class DisorderManager {
 
 
         ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> {
-            PlayerDisorderData newData = newPlayer.getAttachedOrCreate(ModAttachment.PLAYER_DISORDER_DATA);
+            PlayerDisorderData oldData = oldPlayer.getAttachedOrCreate(ModAttachment.PLAYER_DISORDER_DATA);
+            String oldDisorderID = oldPlayer.getAttachedOrCreate(ModAttachment.PLAYER_DISORDER_ID);
+
+
+            PlayerDisorderData newData = new PlayerDisorderData(
+                    oldData.getCooldownN1(),
+                    oldData.getCooldownN2(),
+                    oldData.getCooldownN3(),
+                    oldData.isCharging(),
+                    oldData.getChargeLevel(),
+                    oldData.getMaxCharge(),
+                    oldData.getChargingButton()
+            );
             newData.resetCharge();
+
+            newPlayer.setAttached(ModAttachment.PLAYER_DISORDER_DATA, newData);
+            newPlayer.setAttached(ModAttachment.PLAYER_DISORDER_ID, oldDisorderID);
         });
+
     }
 
     private static void handleActionStart(ServerPlayer player, int button){
         PlayerDisorderData data = player.getAttachedOrCreate(ModAttachment.PLAYER_DISORDER_DATA);
         String disorderId = player.getAttachedOrCreate(ModAttachment.PLAYER_DISORDER_ID);
-        IDisorder disorder = DisorderRegistry.get(disorderId);
+        IDisorder disorder = DisorderRegistry.getID(disorderId);
 
         if (disorder == null) return;
 
@@ -96,6 +111,11 @@ public class DisorderManager {
 
         if (actionType == IDisorder.ActionType.CHARGED) {
             data.setCharging(true);
+            switch (button){
+                case 1 -> data.setMaxCharge(disorder.getN1MaxCharge());
+                case 2 -> data.setMaxCharge(disorder.getN2MaxCharge());
+                case 3 -> data.setMaxCharge(disorder.getN3MaxCharge());
+            }
             data.setChargingButton(button);
             data.setChargeLevel(0);
         } else {
@@ -109,7 +129,7 @@ public class DisorderManager {
 
         if (data.isCharging() && data.getChargingButton() == button) {
             String disorderId = player.getAttachedOrCreate(ModAttachment.PLAYER_DISORDER_ID);
-            IDisorder disorder = DisorderRegistry.get(disorderId);
+            IDisorder disorder = DisorderRegistry.getID(disorderId);
 
             if (disorder != null) {
                 IDisorder.ChargeType chargeType = switch (button) {

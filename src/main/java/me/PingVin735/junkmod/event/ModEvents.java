@@ -1,6 +1,7 @@
 package me.PingVin735.junkmod.event;
 
 import me.PingVin735.junkmod.ModAttachment;
+import me.PingVin735.junkmod.disorder.DisorderRegistry;
 import net.fabricmc.fabric.api.message.v1.ServerMessageEvents;
 import net.minecraft.network.chat.Component;
 
@@ -24,8 +25,8 @@ public class ModEvents {
         ServerMessageEvents.ALLOW_CHAT_MESSAGE.register(((message, sender, boundChatType) -> {
             String content = message.signedContent();
             if (content.equals("&psych")){
-                sender.setAttached(ModAttachment.PLAYER_DISORDER_ID, "psychopathy");
-                sender.sendSystemMessage(Component.literal("Ты психопат ебучий"));
+                sender.setAttached(ModAttachment.PLAYER_DISORDER_ID, DisorderRegistry.getRandomID());
+                sender.sendSystemMessage(Component.literal("Ты психопат ебучий? какой? хз чекни"));
                 return false;
             }
             else if (content.equals("&nopsych")) {

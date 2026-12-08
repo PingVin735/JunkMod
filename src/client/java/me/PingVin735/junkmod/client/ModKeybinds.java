@@ -24,7 +24,7 @@ public class ModKeybinds {
 
     public static final KeyMapping DISORDER_ACTION_N3 = new KeyMapping(
             "key.junkmod.disorder_action_n3",
-            InputConstants.KEY_B,
+            InputConstants.KEY_V,
             CATEGORY
     );
 
