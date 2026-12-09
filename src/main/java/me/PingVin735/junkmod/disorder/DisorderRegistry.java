@@ -13,8 +13,8 @@ public class DisorderRegistry {
         DISORDERS.put(disorder.getId(), disorder);
     }
 
-    public static IDisorder getID(String id) {
-        return  DISORDERS.get(id);
+    public static IDisorder getDisorder(String id) {
+        return  DISORDERS.getOrDefault(id, null);
     }
 
     public static void initialize() {

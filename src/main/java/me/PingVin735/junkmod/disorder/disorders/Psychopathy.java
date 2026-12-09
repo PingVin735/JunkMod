@@ -20,7 +20,7 @@ public class Psychopathy implements IDisorder {
 
     // Act 2
     @Override
-    public void onActionN2Charged(Player player, int chargeLevel) {
+    public void onChargedActionN2(Player player, int chargeLevel) {
         player.sendSystemMessage(Component.literal("Юзнул Скейлинг: " + chargeLevel));
     }
     @Override public ActionType getN2ActionType() { return ActionType.CHARGED; }
@@ -35,7 +35,7 @@ public class Psychopathy implements IDisorder {
 
     // Act 2
     @Override
-    public void onActionN3Charged(Player player, int chargeLevel) {
+    public void onChargedActionN3(Player player, int chargeLevel) {
         player.sendSystemMessage(Component.literal("Зарядил и Юзнул: " + chargeLevel));
     }
     @Override public ActionType getN3ActionType() { return ActionType.CHARGED; }
