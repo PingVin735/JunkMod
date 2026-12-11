@@ -1,6 +1,7 @@
 package me.PingVin735.junkmod.item;
 
 import me.PingVin735.junkmod.JunkMod;
+import me.PingVin735.junkmod.item.custom.BoxOfEverythingItem;
 import me.PingVin735.junkmod.item.custom.LeucotomeItem;
 import me.PingVin735.junkmod.item.custom.VoidItem;
 import net.minecraft.core.Registry;
@@ -33,6 +34,7 @@ public class ModItems {
     public static final Item TEST_ITEM = registerItem("test_item", Item::new, new Item.Properties());
     public static final Item LEUCOTOME = registerItem("leucotome", LeucotomeItem::new, new Item.Properties().stacksTo(1));
     public static final Item VOID = registerItem("void", VoidItem::new, new Item.Properties().stacksTo(1));
+    public static final Item BOX_OF_EVERYTHING = registerItem("box_of_everything", BoxOfEverythingItem::new, new Item.Properties().stacksTo(1));
     //
 
 

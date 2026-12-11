@@ -10,14 +10,14 @@ public interface IDisorder {
     default String k(String key) { return getId() + "_" + key; }
     enum ActionType {
         INSTANT,
-        CHARGED,
-        SUSTAINED
+        HOLD
     }
 
-    enum ChargeType {
-        MUST_BE_FULL,
-        SCALING
-    }
+    enum HoldType {
+        RELEASE_FULL,
+        RELEASE_SCALED,
+        WHILE_HOLDING
+        }
 
     default String cdKey(int button) { return k("cd" + button); }
     default void tickCooldowns(PlayerDisorderState state) {
@@ -30,9 +30,8 @@ public interface IDisorder {
 
     default void initState(Player player, PlayerDisorderState state) {}
     default void tickState(Player player, PlayerDisorderState state) {}
-    default boolean canUse(Player player, PlayerDisorderState state, int button) { return true; }
+    default boolean cannotUse(Player player, PlayerDisorderState state, int button) { return false; }
     default void payCost(Player player, PlayerDisorderState state, int button, int heldingTicks) {}
-    default boolean canSustain(Player player, PlayerDisorderState state, int button) { return true; }
 
 
 
@@ -44,42 +43,39 @@ public interface IDisorder {
     default void onActionN2(Player player) {}
     default void onActionN3(Player player) {}
     //Charged Actions
-    default void onChargedActionN1(Player player, int chargeLevel) {}
-    default void onChargedActionN2(Player player, int chargeLevel) {}
-    default void onChargedActionN3(Player player, int chargeLevel) {}
+    default void onHoldingReleaseN1(Player player, int holdLevel) {}
+    default void onHoldingReleaseN2(Player player, int holdLevel) {}
+    default void onHoldingReleaseN3(Player player, int holdLevel) {}
     // Action Type
     default ActionType getN1ActionType() { return ActionType.INSTANT; }
     default ActionType getN2ActionType() { return ActionType.INSTANT; }
     default ActionType getN3ActionType() { return ActionType.INSTANT; }
 
     // Charge Type
-    default ChargeType getN1ChargeType() { return  ChargeType.SCALING; }
-    default ChargeType getN2ChargeType() { return  ChargeType.SCALING; }
-    default ChargeType getN3ChargeType() { return  ChargeType.SCALING; }
+    default HoldType getN1HoldType() { return  HoldType.RELEASE_SCALED; }
+    default HoldType getN2HoldType() { return  HoldType.RELEASE_SCALED; }
+    default HoldType getN3HoldType() { return  HoldType.RELEASE_SCALED; }
 
     // Actions Max Charges
-    default int getN1MaxCharge() { return 0; }
-    default int getN2MaxCharge() { return 0; }
-    default int getN3MaxCharge() { return 0; }
+    default int getN1MaxHold() { return 0; }
+    default int getN2MaxHold() { return 0; }
+    default int getN3MaxHold() { return 0; }
     // Charging Ticks
-    default void onChargingN1(Player player, int chargeLevel) {}
-    default void onChargingN2(Player player, int chargeLevel) {}
-    default void onChargingN3(Player player, int chargeLevel) {}
+    default void onHoldingN1(Player player, int holdLevel) {}
+    default void onHoldingN2(Player player, int holdLevel) {}
+    default void onHoldingN3(Player player, int holdLevel) {}
     // Cooldowns
     default int getN1Cooldown() { return 0; }
     default int getN2Cooldown() { return 0; }
     default int getN3Cooldown() { return 0; }
     // Sustain data
-    default void onSustainingN1(Player player, PlayerDisorderState state, int tickHeld) {}
-    default void onSustainingN2(Player player, PlayerDisorderState state, int tickHeld) {}
-    default void onSustainingN3(Player player, PlayerDisorderState state, int tickHeld) {}
 
-    default int getSustainCostN1() { return 0; }
-    default int getSustainCostN2() { return 0; }
-    default int getSustainCostN3() { return 0; }
+    default int getHoldCostN1() { return 0; }
+    default int getHoldCostN2() { return 0; }
+    default int getHoldCostN3() { return 0; }
 
-    default int getSustainPulseN1() { return 1; }
-    default int getSustainPulseN2() { return 1; }
-    default int getSustainPulseN3() { return 1; }
+    default int getHoldPulseN1() { return 1; }
+    default int getHoldPulseN2() { return 1; }
+    default int getHoldPulseN3() { return 1; }
 
 }

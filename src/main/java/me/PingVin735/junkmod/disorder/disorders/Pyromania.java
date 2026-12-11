@@ -10,6 +10,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -25,9 +26,8 @@ public class Pyromania implements IDisorder {
 
 
     @Override
-    public boolean canUse(Player player, PlayerDisorderState state, int button) {
-            return state.getInt(cdKey(button), 0) <= 0;
-
+    public boolean cannotUse(Player player, PlayerDisorderState state, int button) {
+            return state.getInt(cdKey(button), 0) > 0;
     }
 
     @Override
@@ -51,14 +51,15 @@ public class Pyromania implements IDisorder {
     }
 
     @Override
-    public void onChargedActionN1(Player player, int chargeLevel) {
+    public void onHoldingReleaseN1(Player player, int chargeLevel) {
         fireBurst(player, chargeLevel);
     }
-    @Override public ActionType getN1ActionType() { return ActionType.CHARGED; }
-    @Override public int getN1MaxCharge() { return 100; }
+    @Override public ActionType getN1ActionType() { return ActionType.HOLD; }
+    @Override public HoldType getN1HoldType() { return HoldType.RELEASE_SCALED; }
+    @Override public int getN1MaxHold() { return 100; }
     @Override public int getN1Cooldown() { return 100; }
     @Override
-    public void onChargingN1(Player player, int chargeLevel) {
+    public void onHoldingN1(Player player, int holdLevel) {
         if (!(player.level() instanceof ServerLevel level)){ return;}
 
         double x = player.getX();
@@ -71,11 +72,42 @@ public class Pyromania implements IDisorder {
         y = y + (height * 0.45);
 
 
-        int count =  chargeLevel * 10 / getN1MaxCharge() + 1;
-        double speed = ((double) chargeLevel) / getN1MaxCharge();
+        int count =  holdLevel * 10 / getN1MaxHold() + 1;
+        double speed = ((double) holdLevel) / getN1MaxHold();
         level.sendParticles(ParticleTypes.FLAME, true, true, x, y, z, count, 0, 0, 0, speed);
         level.sendParticles(ParticleTypes.SMOKE, true, true, x, y, z, count, width/2, height/2, width/2, 0.05);
     }
+
+
+
+    @Override
+    public void onHoldingReleaseN2(Player player, int holdLevel) {
+        exposion(player);
+    }
+    @Override public ActionType getN2ActionType() { return ActionType.HOLD; }
+    @Override public HoldType getN2HoldType() { return HoldType.RELEASE_FULL; }
+    @Override public int getN2MaxHold() { return 100; }
+    @Override public int getN2Cooldown() { return 200; }
+    @Override
+    public void onHoldingN2(Player player, int holdLevel) {
+        if (!(player.level() instanceof ServerLevel level)) return;
+        if (holdLevel == 1) level.playSound(null, player.blockPosition(), SoundEvents.CREEPER_PRIMED, SoundSource.PLAYERS, 1, 1);
+
+        double x = player.getX();
+        double y = player.getY();
+        double z = player.getZ();
+
+        double height = player.getBbHeight();
+        double width = player.getBbWidth();
+
+        y = y + (height * 0.45);
+
+        int count =  holdLevel * 10 / getN1MaxHold() + 1;
+        level.sendParticles(ParticleTypes.SMOKE, true, true, x, y, z, count, width/2.2, height/2.2, width/2.2, 0.05);
+    }
+
+
+
 
     // Func for abilities
     private void fireRegen(Player player, int range) {
@@ -115,9 +147,9 @@ public class Pyromania implements IDisorder {
         level.sendParticles(ParticleTypes.FLAME, true, true, x, y, z, 150, 0, 0, 0, 2);
         level.playSound(null, new BlockPos(x, y, z), SoundEvents.BLAZE_SHOOT, SoundSource.PLAYERS, 2, 1);
 
-        int range = 10 * chargeLevel / getN1MaxCharge();
+        int range = 10 * chargeLevel / getN1MaxHold();
         double maxChance = 0.25;
-        double chance =  maxChance * chargeLevel / getN1MaxCharge();
+        double chance =  maxChance * chargeLevel / getN1MaxHold();
 
         for (int i = -range; i <= range; i++){
             for (int j = -range; j <= range; j++){
@@ -132,5 +164,10 @@ public class Pyromania implements IDisorder {
                 }
             }
         }
+    }
+
+    private void exposion(Player player) {
+        if (!(player.level() instanceof ServerLevel level)) return;
+        level.explode(player, player.getX(), player.getY(), player.getZ(), 3, Level.ExplosionInteraction.MOB);
     }
 }

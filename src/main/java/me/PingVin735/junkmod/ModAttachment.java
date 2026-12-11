@@ -18,29 +18,23 @@ public class ModAttachment {
 
     public static final Codec<PlayerDisorderData> DISORDER_DATA_CODEC = RecordCodecBuilder.create(instance ->
             instance.group(
-                    Codec.BOOL.fieldOf("isCharging").forGetter(PlayerDisorderData::isCharging),
-                    Codec.INT.fieldOf("chargeLevel").forGetter(PlayerDisorderData::getChargeLevel),
-                    Codec.INT.fieldOf("maxCharge").forGetter(PlayerDisorderData::getMaxCharge),
-                    Codec.INT.fieldOf("chargingButton").forGetter(PlayerDisorderData::getChargingButton),
-                    Codec.BOOL.fieldOf("isSustaining").forGetter(PlayerDisorderData::isSustaining),
-                    Codec.INT.fieldOf("sustainLevel").forGetter(PlayerDisorderData::getSustainLevel),
-                    Codec.INT.fieldOf("sustainingButton").forGetter(PlayerDisorderData::getSustainingButton)
+                    Codec.BOOL.fieldOf("isHolding").forGetter(PlayerDisorderData::isHolding),
+                    Codec.INT.fieldOf("holdLevel").forGetter(PlayerDisorderData::getHoldLevel),
+                    Codec.INT.fieldOf("maxHold").forGetter(PlayerDisorderData::getMaxHold),
+                    Codec.INT.fieldOf("holdingButton").forGetter(PlayerDisorderData::getHoldingButton)
             ).apply(instance, PlayerDisorderData::new)
     );
 
     public static final StreamCodec<RegistryFriendlyByteBuf, PlayerDisorderData> DISORDER_DATA_STREAM_CODEC = StreamCodec.composite(
-            ByteBufCodecs.BOOL, PlayerDisorderData::isCharging,
-            ByteBufCodecs.INT, PlayerDisorderData::getChargeLevel,
-            ByteBufCodecs.INT, PlayerDisorderData::getMaxCharge,
-            ByteBufCodecs.INT, PlayerDisorderData::getChargingButton,
-            ByteBufCodecs.BOOL, PlayerDisorderData::isSustaining,
-            ByteBufCodecs.INT, PlayerDisorderData::getSustainLevel,
-            ByteBufCodecs.INT, PlayerDisorderData::getSustainingButton,
+            ByteBufCodecs.BOOL, PlayerDisorderData::isHolding,
+            ByteBufCodecs.INT, PlayerDisorderData::getHoldLevel,
+            ByteBufCodecs.INT, PlayerDisorderData::getMaxHold,
+            ByteBufCodecs.INT, PlayerDisorderData::getHoldingButton,
             PlayerDisorderData::new
     );
 
     public static final AttachmentType<String> PLAYER_DISORDER_ID = AttachmentRegistry.create(
-            Identifier.fromNamespaceAndPath(JunkMod.MOD_ID, "disorder_id"),
+            Identifier.fromNamespaceAndPath(JunkMod.MOD_ID, "player_disorder_id"),
             builder -> builder
                     .initializer(() -> "none")
                     .persistent(Codec.STRING)

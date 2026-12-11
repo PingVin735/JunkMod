@@ -8,7 +8,6 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 
@@ -25,49 +24,63 @@ public class DisorderManager {
 
                 data.tick();
 
-
-
-
                 if(disorder != null){
                     disorder.onTick(player);
                     disorder.tickState(player, state);
 
-                    if (data.isCharging()) {
-                        int chargingButton = data.getChargingButton();
-                        int chargeLevel = data.getChargeLevel();
-                        switch (chargingButton) {
-                            case 1 -> disorder.onChargingN1(player, chargeLevel);
-                            case 2 -> disorder.onChargingN2(player, chargeLevel);
-                            case 3 -> disorder.onChargingN3(player, chargeLevel);
-                        }
-                    }
+                    if (data.isHolding()) {
+                        int holdingButton = data.getHoldingButton();
+                        int holdLevel = data.getHoldLevel();
 
-                    if (data.isSustaining()){
-                        int sustainingButton = data.getSustainingButton();
-                        if (!disorder.canSustain(player, state, sustainingButton)){
-                            data.resetSustain();
-                        } else {
-                            int pulse = switch (sustainingButton) {
-                                case 1 -> disorder.getSustainPulseN1();
-                                case 2 -> disorder.getSustainPulseN2();
-                                case 3 -> disorder.getSustainPulseN3();
-                                default -> 1;
-                            };
-                            if (data.getSustainLevel() % pulse == 0) {
-                                int sustainLevel = data.getSustainLevel();
-                                switch (sustainingButton) {
-                                    case 1 -> disorder.onSustainingN1(player, state, sustainLevel);
-                                    case 2 -> disorder.onSustainingN2(player, state, sustainLevel);
-                                    case 3 -> disorder.onSustainingN3(player, state, sustainLevel);
+                        IDisorder.HoldType holdType = switch (holdingButton) {
+                            case 1 -> disorder.getN1HoldType();
+                            case 2 -> disorder.getN2HoldType();
+                            case 3 -> disorder.getN3HoldType();
+                            default -> null;
+                        };
+
+                        switch (holdType) {
+                            case WHILE_HOLDING -> {
+                                if (disorder.cannotUse(player, state, holdingButton)){
+                                    data.resetHolding();
+                                } else {
+                                    int pulse = switch (holdingButton) {
+                                        case 1 -> disorder.getHoldPulseN1();
+                                        case 2 -> disorder.getHoldPulseN2();
+                                        case 3 -> disorder.getHoldPulseN3();
+                                        default -> 1;
+                                    };
+                                    if (data.getHoldLevel() % pulse == 0) {
+                                        switch (holdingButton) {
+                                            case 1 -> disorder.onHoldingN1(player, holdLevel);
+                                            case 2 -> disorder.onHoldingN2(player, holdLevel);
+                                            case 3 -> disorder.onHoldingN3(player, holdLevel);
+                                        }
+                                        disorder.payCost(player, state, holdingButton, holdLevel);
+                                    }
                                 }
-                                disorder.payCost(player, state, sustainingButton, sustainLevel);
+                            }
+                            default -> {
+                                int pulse = switch (holdingButton) {
+                                    case 1 -> disorder.getHoldPulseN1();
+                                    case 2 -> disorder.getHoldPulseN2();
+                                    case 3 -> disorder.getHoldPulseN3();
+                                    default -> 1;
+                                };
+                                if (data.getHoldLevel() % pulse == 0) {
+                                    switch (holdingButton) {
+                                        case 1 -> disorder.onHoldingN1(player, holdLevel);
+                                        case 2 -> disorder.onHoldingN2(player, holdLevel);
+                                        case 3 -> disorder.onHoldingN3(player, holdLevel);
+                                    }
+                                }
                             }
                         }
                     }
-
                 }
             }
         }));
+
 
         ServerPlayNetworking.registerGlobalReceiver(DisorderActionPacketC2S.TYPE, ((payload, context) -> {
             context.server().execute(() -> {
@@ -88,8 +101,7 @@ public class DisorderManager {
 
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
             PlayerDisorderData data = handler.player.getAttachedOrCreate(ModAttachment.PLAYER_DISORDER_DATA);
-            data.resetCharge();
-            data.resetSustain();
+            data.resetHolding();
         });
 
 
@@ -100,17 +112,13 @@ public class DisorderManager {
 
 
             PlayerDisorderData newData = new PlayerDisorderData(
-                    oldData.isCharging(),
-                    oldData.getChargeLevel(),
-                    oldData.getMaxCharge(),
-                    oldData.getChargingButton(),
-                    oldData.isSustaining(),
-                    oldData.getSustainLevel(),
-                    oldData.getSustainingButton()
-
+                    oldData.isHolding(),
+                    oldData.getHoldLevel(),
+                    oldData.getMaxHold(),
+                    oldData.getHoldingButton()
             );
-            newData.resetCharge();
-            newData.resetSustain();
+
+            newData.resetHolding();
 
             CompoundTag newTag = oldTag.copy();
 
@@ -129,9 +137,9 @@ public class DisorderManager {
 
         if (disorder == null) return;
 
-        if (data.isCharging() || data.isSustaining()) return;
+        if (data.isHolding()) return;
 
-        if (!disorder.canUse(player, state, button)) {return;}
+        if (disorder.cannotUse(player, state, button)) {return;}
 
         IDisorder.ActionType actionType = switch (button) {
             case 1 -> disorder.getN1ActionType();
@@ -140,85 +148,81 @@ public class DisorderManager {
             default -> null;
         };
 
+
         switch (actionType){
-            case CHARGED -> {
-                data.setCharging(true);
+            case HOLD -> {
+                data.setHolding(true);
                 switch (button){
-                    case 1 -> data.setMaxCharge(disorder.getN1MaxCharge());
-                    case 2 -> data.setMaxCharge(disorder.getN2MaxCharge());
-                    case 3 -> data.setMaxCharge(disorder.getN3MaxCharge());
+                    case 1 -> data.setMaxHold(disorder.getN1MaxHold());
+                    case 2 -> data.setMaxHold(disorder.getN2MaxHold());
+                    case 3 -> data.setMaxHold(disorder.getN3MaxHold());
                 }
-                data.setChargingButton(button);
-                data.setChargeLevel(0);
+                data.setHoldingButton(button);
+                data.setHoldLevel(0);
             }
             case INSTANT -> {
                 executeAction(player, disorder, button, 0);
                 disorder.payCost(player, state, button, 0);
-            }
-            case SUSTAINED -> {
-                data.setSustaining(true);
-                data.setSustainingButton(button);
-                data.setSustainLevel(0);
             }
             case null -> {}
         }
 
     }
 
+
     private static void handleActionStop(ServerPlayer player, int button){
         PlayerDisorderData data = player.getAttachedOrCreate(ModAttachment.PLAYER_DISORDER_DATA);
         PlayerDisorderState state = PlayerDisorderState.of(player);
 
-        if (data.isCharging() && data.getChargingButton() == button) {
+        if (data.isHolding() && data.getHoldingButton() == button) {
             String disorderId = player.getAttachedOrCreate(ModAttachment.PLAYER_DISORDER_ID);
             IDisorder disorder = DisorderRegistry.getDisorder(disorderId);
 
             if (disorder != null) {
-                IDisorder.ChargeType chargeType = switch (button) {
-                    case 1 -> disorder.getN1ChargeType();
-                    case 2 -> disorder.getN2ChargeType();
-                    case 3 -> disorder.getN3ChargeType();
+                IDisorder.HoldType holdType = switch (button) {
+                    case 1 -> disorder.getN1HoldType();
+                    case 2 -> disorder.getN2HoldType();
+                    case 3 -> disorder.getN3HoldType();
                     default -> null;
                 };
 
-                int maxCharge = switch (button) {
-                    case 1 -> disorder.getN1MaxCharge();
-                    case 2 -> disorder.getN2MaxCharge();
-                    case 3 -> disorder.getN3MaxCharge();
+                int maxHold = switch (button) {
+                    case 1 -> disorder.getN1MaxHold();
+                    case 2 -> disorder.getN2MaxHold();
+                    case 3 -> disorder.getN3MaxHold();
                     default -> 0;
                 };
 
-                int chargeLevel = data.getChargeLevel();
+                int holdLevel = data.getHoldLevel();
 
-                if (chargeType == IDisorder.ChargeType.MUST_BE_FULL && chargeLevel >= maxCharge) {
-                    executeAction(player, disorder, button, chargeLevel);
-                    disorder.payCost(player, state, button, chargeLevel);
+                if (holdType == IDisorder.HoldType.RELEASE_FULL && holdLevel >= maxHold) {
+                    executeAction(player, disorder, button, holdLevel);
+                    disorder.payCost(player, state, button, holdLevel);
                 }
-               else if (chargeType == IDisorder.ChargeType.SCALING) {
-                    executeAction(player, disorder, button, chargeLevel);
-                    disorder.payCost(player, state, button, chargeLevel);
+               else if (holdType == IDisorder.HoldType.RELEASE_SCALED) {
+                    executeAction(player, disorder, button, holdLevel);
+                    disorder.payCost(player, state, button, holdLevel);
+                }
+               else if (holdType == IDisorder.HoldType.WHILE_HOLDING && data.getHoldingButton() == button) {
+                   data.resetHolding();
                 }
             }
-            data.resetCharge();
-        }
-
-        if (data.isSustaining() && data.getSustainingButton() == button) {
-            data.resetSustain();
+            data.resetHolding();
         }
     }
 
     private static void executeAction(ServerPlayer player, IDisorder disorder, int button, int chargeLevel){
         switch (button) {
             case 1 -> {
-                if (disorder.getN1ActionType() == IDisorder.ActionType.CHARGED) disorder.onChargedActionN1(player, chargeLevel);
+                if (disorder.getN1ActionType() == IDisorder.ActionType.HOLD) disorder.onHoldingReleaseN1(player, chargeLevel);
                 else disorder.onActionN1(player);
             }
             case 2 -> {
-                if (disorder.getN2ActionType() == IDisorder.ActionType.CHARGED) disorder.onChargedActionN2(player, chargeLevel);
+                if (disorder.getN2ActionType() == IDisorder.ActionType.HOLD) disorder.onHoldingReleaseN2(player, chargeLevel);
                 else disorder.onActionN2(player);
             }
             case 3 -> {
-                if (disorder.getN3ActionType() == IDisorder.ActionType.CHARGED) disorder.onChargedActionN3(player, chargeLevel);
+                if (disorder.getN3ActionType() == IDisorder.ActionType.HOLD) disorder.onHoldingReleaseN3(player, chargeLevel);
                 else disorder.onActionN3(player);
             }
         }
@@ -234,8 +238,7 @@ public class DisorderManager {
         if (current_disorder.equals(id)) return false;
 
         PlayerDisorderData data = player.getAttachedOrCreate(ModAttachment.PLAYER_DISORDER_DATA);
-        data.resetCharge();
-        data.resetSustain();
+        data.resetHolding();
 
 
         player.setAttached(ModAttachment.PLAYER_DISORDER_ID, isNone ? "none" : id);

@@ -1,9 +1,11 @@
 {
   "creativemodetab.junkmod.junk": "Junk",
 
-  "item.junkmod.test_item": "Test Item",
+  "item.junkmod.test_item": "Test item",
   "item.junkmod.leucotome": "Leucotome",
   "item.junkmod.void": "Void",
+  "item.junkmod.box_of_everything": "Box of everything!",
+
 
   "block.junkmod.fun_block": "Fun Block",
 

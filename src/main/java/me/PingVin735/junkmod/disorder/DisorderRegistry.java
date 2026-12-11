@@ -19,7 +19,7 @@ public class DisorderRegistry {
 
     public static void initialize() {
         register(new Pyromania());
-        register(new Psychopathy());
+        //register(new Psychopathy());
     }
 
     public static String getRandomID() {

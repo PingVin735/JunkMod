@@ -24,6 +24,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModBlocks.FUN_BLOCK);
                         output.accept(ModItems.LEUCOTOME);
                         output.accept(ModItems.VOID);
+                        output.accept(ModItems.BOX_OF_EVERYTHING);
                     })
                     .build());
 
