@@ -6,5 +6,7 @@ public class PacketRegistration {
 
     public static void initialize(){
         PayloadTypeRegistry.serverboundPlay().register(DisorderActionPacketC2S.TYPE, DisorderActionPacketC2S.CODEC);
+
+        PayloadTypeRegistry.serverboundPlay().register(TestPossessInputPayload.TYPE, TestPossessInputPayload.CODEC);
     }
 }

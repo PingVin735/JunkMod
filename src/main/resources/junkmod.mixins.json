@@ -4,6 +4,9 @@
   "package": "me.PingVin735.junkmod.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
+    "MobMixin",
+    "MobTestPossessMixin",
+    "MinecraftSpectateMixin"
   ],
   "injectors": {
     "defaultRequire": 1

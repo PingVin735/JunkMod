@@ -14,8 +14,10 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
 
-public class ModAttachment {
+import java.util.UUID;
 
+public class ModAttachment {
+    //// for disorders
     public static final Codec<PlayerDisorderData> DISORDER_DATA_CODEC = RecordCodecBuilder.create(instance ->
             instance.group(
                     Codec.BOOL.fieldOf("isHolding").forGetter(PlayerDisorderData::isHolding),
@@ -54,4 +56,13 @@ public class ModAttachment {
                     .initializer(CompoundTag::new)
                     .persistent(CompoundTag.CODEC)
                     .syncWith(ByteBufCodecs.COMPOUND_TAG, AttachmentSyncPredicate.all()));
+
+
+    // other
+
+    public static final AttachmentType<UUID> MOB_OWNER = AttachmentRegistry.create(
+            Identifier.fromNamespaceAndPath(JunkMod.MOD_ID, "mob_owner"),
+            builder -> builder
+                    .persistent(Codec.STRING.xmap(UUID::fromString, UUID::toString))
+                    .syncWith(ByteBufCodecs.STRING_UTF8.map(UUID::fromString, UUID::toString), AttachmentSyncPredicate.all()));
 }

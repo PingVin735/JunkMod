@@ -1,5 +1,6 @@
 package me.PingVin735.junkmod.disorder;
 
+import me.PingVin735.junkmod.disorder.disorders.Megalomania;
 import me.PingVin735.junkmod.disorder.disorders.Psychopathy;
 import me.PingVin735.junkmod.disorder.disorders.Pyromania;
 
@@ -20,6 +21,7 @@ public class DisorderRegistry {
     public static void initialize() {
         register(new Pyromania());
         //register(new Psychopathy());
+        register(new Megalomania());
     }
 
     public static String getRandomID() {

@@ -22,11 +22,13 @@ public class JunkMod implements ModInitializer {
         ModCreativeModeTabs.initialize();
         ModItems.initialize();
         ModBlocks.initialize();
+
+        PacketRegistration.initialize();
         ModEvents.initialize();
 
 
         // test Disorder
-        PacketRegistration.initialize();
+
         DisorderRegistry.initialize();
         DisorderManager.initialize();
 
