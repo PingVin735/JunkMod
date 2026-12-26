@@ -25,6 +25,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.LEUCOTOME);
                         output.accept(ModItems.VOID);
                         output.accept(ModItems.BOX_OF_EVERYTHING);
+                        output.accept(ModItems.UNLIMITED_COUPON);
                     })
                     .build());
 

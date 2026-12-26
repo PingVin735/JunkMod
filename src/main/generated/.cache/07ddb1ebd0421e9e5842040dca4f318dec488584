@@ -3,8 +3,10 @@
 eac048dfa9b818b6495da1bb2ecc71e842f89f4e assets/junkmod/items/fun_block.json
 d6b15e975108c692dfa2a8992a76bf7f16072067 assets/junkmod/items/leucotome.json
 b9f152baa000ed5273a642c3306aff9318dea50c assets/junkmod/items/test_item.json
+7e08ee4b9eca1b465d0cb68f48130d2d5ad6cbc6 assets/junkmod/items/unlimited_coupon.json
 f9614d62c0f5402f815d16ef6a04a81d12259174 assets/junkmod/items/void.json
 31ede09ba096a850e74484410151abe71355c78c assets/junkmod/models/block/fun_block.json
 b3213d83a645b1cb09a44eaae54605990d514a13 assets/junkmod/models/item/leucotome.json
 f49de80777bbd58d23550566397b2d40d90c764b assets/junkmod/models/item/test_item.json
+184bd715651b690b9dde41622d5d48b980332247 assets/junkmod/models/item/unlimited_coupon.json
 36a853b5cd82c613e81d7e7a7d6cbd24b9804f00 assets/junkmod/models/item/void.json

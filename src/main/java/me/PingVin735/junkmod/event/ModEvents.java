@@ -14,9 +14,6 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.monster.RangedAttackMob;
-import net.minecraft.world.entity.monster.Witch;
-import net.minecraft.world.entity.monster.skeleton.AbstractSkeleton;
-import net.minecraft.world.entity.monster.warden.Warden;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.phys.AABB;
@@ -46,15 +43,15 @@ public class ModEvents {
         ServerMessageEvents.ALLOW_CHAT_MESSAGE.register(((message, sender, boundChatType) -> {
             String content = message.signedContent();
             if (content.equals("&psych pyro")){
-                DisorderManager.setDisorger(sender, "pyromania");
+                DisorderManager.setDisorder(sender, "pyromania");
                 sender.sendSystemMessage(Component.literal("У тебя пиромания"));
                 return false;
             } else if (content.equals("&psych mega")){
-                DisorderManager.setDisorger(sender, "megalomania");
+                DisorderManager.setDisorder(sender, "megalomania");
                 sender.sendSystemMessage(Component.literal("У тебя бред величия"));
                 return false;
             } else if (content.equals("&nopsych")) {
-                DisorderManager.setDisorger(sender, "none");
+                DisorderManager.setDisorder(sender, "none");
                 sender.sendSystemMessage(Component.literal("Ты больше не психопат ебучий"));
                 return false;
             }

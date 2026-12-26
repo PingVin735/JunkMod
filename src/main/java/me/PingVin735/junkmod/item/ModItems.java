@@ -35,6 +35,7 @@ public class ModItems {
     public static final Item LEUCOTOME = registerItem("leucotome", LeucotomeItem::new, new Item.Properties().stacksTo(1));
     public static final Item VOID = registerItem("void", VoidItem::new, new Item.Properties().stacksTo(1));
     public static final Item BOX_OF_EVERYTHING = registerItem("box_of_everything", BoxOfEverythingItem::new, new Item.Properties().stacksTo(1));
+    public static final Item UNLIMITED_COUPON = registerItem("unlimited_coupon", Item::new, new Item.Properties().stacksTo(1));
     //
 
 

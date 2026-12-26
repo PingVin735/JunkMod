@@ -1,8 +1,12 @@
 package me.PingVin735.junkmod.item.custom;
 
+import me.PingVin735.junkmod.item.ModItems;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Registry;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -19,6 +23,8 @@ import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BarrelBlockEntity;
+import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -30,10 +36,10 @@ public class BoxOfEverythingItem extends Item {
     private enum BoxEvent {
         ITEM(20 * 30),
         BLOCK(20 * 30),
-        MOB(20 * 60);/*,
-        LOOT_BARREL(20 * 300),
-        BIOME(20 * 420),
-        STRUCTURE(20 * 600);*/
+        MOB(20 * 60),
+        LOOT_BARREL(20 * 300);
+        //BIOME(20 * 420),
+        //STRUCTURE(20 * 600);
 
         private final int cooldownTicks;
 
@@ -56,7 +62,7 @@ public class BoxOfEverythingItem extends Item {
 
     @Override
     public ItemUseAnimation getUseAnimation(ItemStack itemStack) {
-        return ItemUseAnimation.NONE;
+        return ItemUseAnimation.BOW;
     }
 
     @Override
@@ -76,7 +82,7 @@ public class BoxOfEverythingItem extends Item {
 
         int usedTicks = this.getUseDuration(itemStack, player) - remainingTime;
 
-        if (usedTicks >= 20) {
+        if (usedTicks >= 5) {
             if (!level.isClientSide() && level instanceof ServerLevel serverLevel){
                 BlockPos targetPos = getTargetPos(serverLevel, player, 15.0);
 
@@ -85,7 +91,10 @@ public class BoxOfEverythingItem extends Item {
 
                 executeEvent(selectedEvent, serverLevel, targetPos);
 
-                player.getCooldowns().addCooldown(itemStack, selectedEvent.getCooldownTicks());
+                if (player.getInventory().contains(new ItemStack(ModItems.UNLIMITED_COUPON))) {
+                    player.getCooldowns().addCooldown(itemStack, 20);
+                }
+                else player.getCooldowns().addCooldown(itemStack, selectedEvent.getCooldownTicks());
 
             }
             return true;
@@ -106,6 +115,7 @@ public class BoxOfEverythingItem extends Item {
             case ITEM -> spawnRandomItem(level, Vec3.atCenterOf(pos));
             case BLOCK -> spawnRandomBlock(level, pos);
             case MOB -> spawnRandomMob(level, pos);
+            case LOOT_BARREL -> spawnRandomLootBarrel(level, pos);
         }
     }
 
@@ -140,6 +150,32 @@ public class BoxOfEverythingItem extends Item {
             mob.spawn(level, pos, EntitySpawnReason.EVENT);
             level.playSound(null, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5,  SoundEvents.PLAYER_LEVELUP, SoundSource.AMBIENT, 1, 1);
             level.sendParticles(ParticleTypes.END_ROD, true, true, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 75, 0, 0, 0, 0.35);
+        }
+    }
+
+    private void spawnRandomLootBarrel(ServerLevel level, BlockPos pos) {
+        var lootLookup = level.getServer()
+                .reloadableRegistries()
+                .lookup()
+                .lookupOrThrow(Registries.LOOT_TABLE);
+
+        List<ResourceKey<LootTable>> lootKeys = lootLookup.listElementIds()
+                .filter(key -> {
+                    String path = key.identifier().getPath();
+                    return !path.startsWith("blocks/") && !path.startsWith("entities/");
+                }) 
+                .toList();
+
+        if (!lootKeys.isEmpty()) {
+            ResourceKey<LootTable> randomLootKey = lootKeys.get(level.getRandom().nextInt(lootKeys.size()));
+
+            level.setBlock(pos, Blocks.BARREL.defaultBlockState(), Block.UPDATE_ALL);
+            level.playSound(null, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5,  SoundEvents.PLAYER_LEVELUP, SoundSource.AMBIENT, 1, 1);
+            level.sendParticles(ParticleTypes.END_ROD, true, true, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 75, 0, 0, 0, 0.35);
+
+            if (level.getBlockEntity(pos) instanceof BarrelBlockEntity barrel) {
+                barrel.setLootTable(randomLootKey, level.getRandom().nextLong());
+            }
         }
     }
 

@@ -228,7 +228,7 @@ public class DisorderManager {
         }
     }
 
-    public static void setDisorger(Player player, String id) {
+    public static void setDisorder(Player player, String id) {
         boolean isNone = id == null || id.equals("none");
         IDisorder disorder = DisorderRegistry.getDisorder(id);
 

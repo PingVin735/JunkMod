@@ -65,4 +65,7 @@ public class ModAttachment {
             builder -> builder
                     .persistent(Codec.STRING.xmap(UUID::fromString, UUID::toString))
                     .syncWith(ByteBufCodecs.STRING_UTF8.map(UUID::fromString, UUID::toString), AttachmentSyncPredicate.all()));
+
+
+    public static void initialize() {}
 }

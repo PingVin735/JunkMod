@@ -22,6 +22,7 @@ public class JunkMod implements ModInitializer {
         ModCreativeModeTabs.initialize();
         ModItems.initialize();
         ModBlocks.initialize();
+        ModAttachment.initialize();
 
         PacketRegistration.initialize();
         ModEvents.initialize();
