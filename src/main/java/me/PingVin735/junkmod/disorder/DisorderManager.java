@@ -105,7 +105,7 @@ public class DisorderManager {
         });
 
 
-        ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> {
+        ServerPlayerEvents.COPY_FROM.register((oldPlayer, newPlayer, alive) -> {
             PlayerDisorderData oldData = oldPlayer.getAttachedOrCreate(ModAttachment.PLAYER_DISORDER_DATA);
             CompoundTag oldTag = oldPlayer.getAttachedOrCreate(ModAttachment.PLAYER_DISORDER_STATE);
             String oldDisorderID = oldPlayer.getAttachedOrCreate(ModAttachment.PLAYER_DISORDER_ID);
@@ -228,14 +228,14 @@ public class DisorderManager {
         }
     }
 
-    public static boolean setDisorger(Player player, String id) {
+    public static void setDisorger(Player player, String id) {
         boolean isNone = id == null || id.equals("none");
         IDisorder disorder = DisorderRegistry.getDisorder(id);
 
-        if (!isNone && disorder == null) return false;
+        if (!isNone && disorder == null) return;
 
         String current_disorder = player.getAttachedOrCreate(ModAttachment.PLAYER_DISORDER_ID);
-        if (current_disorder.equals(id)) return false;
+        if (current_disorder.equals(id)) return;
 
         PlayerDisorderData data = player.getAttachedOrCreate(ModAttachment.PLAYER_DISORDER_DATA);
         data.resetHolding();
@@ -243,6 +243,5 @@ public class DisorderManager {
 
         player.setAttached(ModAttachment.PLAYER_DISORDER_ID, isNone ? "none" : id);
         if (!isNone) disorder.initState(player, PlayerDisorderState.of(player));
-        return true;
     }
 }
