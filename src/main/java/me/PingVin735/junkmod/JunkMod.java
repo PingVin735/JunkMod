@@ -7,6 +7,8 @@ import me.PingVin735.junkmod.disorder.DisorderRegistry;
 import me.PingVin735.junkmod.event.ModEvents;
 import me.PingVin735.junkmod.item.ModItems;
 import me.PingVin735.junkmod.network.PacketRegistration;
+import me.PingVin735.junkmod.system.VirtualProjectileSystem.ProjectileManager;
+import me.PingVin735.junkmod.system.VirtualProjectileSystem.VirtualProjectile;
 import net.fabricmc.api.ModInitializer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -23,6 +25,7 @@ public class JunkMod implements ModInitializer {
         ModItems.initialize();
         ModBlocks.initialize();
         ModAttachment.initialize();
+        ProjectileManager.initialize();
 
         PacketRegistration.initialize();
         ModEvents.initialize();
